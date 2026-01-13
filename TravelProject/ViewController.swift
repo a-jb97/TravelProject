@@ -12,7 +12,14 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
     @IBOutlet var sortSegmentedControl: UISegmentedControl!
     @IBOutlet var cityTableView: UITableView!
     
+    enum Filter {
+    case all
+    case domestic
+    case international
+    }
+    
     var cityInfo = CityInfo().city
+    var filtered: Filter = .all
     
     override func viewDidLoad() {
         super.viewDidLoad()
@@ -42,5 +49,54 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
         cell.configUI(row: row)
         
         return cell
+    }
+    
+    // MARK: SegmentedControl로 국내, 해외 도시 필터링
+    @IBAction func sortSegmentedControlTapped(_ sender: UISegmentedControl) {
+        switch sender.selectedSegmentIndex {
+        case 1:
+            cityInfo = CityInfo().domesticCities
+            filtered = .domestic
+            cityTableView.reloadData()
+        case 2:
+            cityInfo = CityInfo().internationalCities
+            filtered = .international
+            cityTableView.reloadData()
+        default:
+            cityInfo = CityInfo().city
+            filtered = .all
+            cityTableView.reloadData()
+        }
+    }
+    
+    // MARK: 검색
+    @IBAction func searchTextFieldEditingChanged(_ sender: UITextField) {
+        searchLogic()
+    }
+    
+    @IBAction func searchTextFieldDidEndOnExit(_ sender: UITextField) {
+        searchLogic()
+        
+        view.endEditing(true)
+    }
+    
+    @IBAction func tapGestureRecognizer(_ sender: UITapGestureRecognizer) {
+        view.endEditing(true)
+    }
+    
+    // MARK: 검색 로직
+    private func searchLogic() {
+        cityInfo = CityInfo().searchCity(keyword: searchCityTextField.text!.replacingOccurrences(of: " ", with: "")) // 공백 제거
+        
+        switch filtered {
+        case .all:
+            cityInfo = CityInfo().searchCity(keyword: searchCityTextField.text!.replacingOccurrences(of: " ", with: "")) // 공백 제거
+        case .domestic:
+            cityInfo = cityInfo.filter { $0.domestic_travel == true }
+        case .international:
+            cityInfo = cityInfo.filter { $0.domestic_travel == false }
+        }
+        
+        cityTableView.reloadData()
     }
 }
