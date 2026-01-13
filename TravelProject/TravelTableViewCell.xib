@@ -46,6 +46,11 @@
                 </constraints>
             </tableViewCellContentView>
             <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="backgroundImageView" destination="Eem-dF-4Uj" id="ign-0t-GW9"/>
+                <outlet property="cityExplainLabel" destination="zvR-4J-cln" id="t0P-Ne-zYh"/>
+                <outlet property="cityNameLabel" destination="LOw-Lv-pYZ" id="XOL-7A-5dh"/>
+            </connections>
             <point key="canvasLocation" x="138.93129770992365" y="143.66197183098592"/>
         </tableViewCell>
     </objects>
