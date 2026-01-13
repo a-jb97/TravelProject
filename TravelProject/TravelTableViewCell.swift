@@ -15,15 +15,19 @@ class TravelTableViewCell: UITableViewCell {
     @IBOutlet var cityNameLabel: UILabel!
     @IBOutlet var cityExplainLabel: UILabel!
     
-    override func awakeFromNib() {
-        super.awakeFromNib()
-        
-        
-    }
-    
-    private func configUI(row: City) {
+    func configUI(row: City) {
+        backgroundImageView.backgroundColor = .systemBrown
         backgroundImageView.kf.setImage(with: URL(string: row.city_image))
+        backgroundImageView.contentMode = .scaleAspectFill
+        backgroundImageView.clipsToBounds = true
+        backgroundImageView.layer.cornerRadius = 20
+        backgroundImageView.layer.maskedCorners = CACornerMask(arrayLiteral: .layerMinXMinYCorner, .layerMaxXMaxYCorner)
+        
         cityNameLabel.text = "\(row.city_name) | \(row.city_english_name)"
-        cityExplainLabel.text = row.city_explain
+        
+        cityExplainLabel.text = "  \(row.city_explain)"
+        cityExplainLabel.clipsToBounds = true
+        cityExplainLabel.layer.cornerRadius = 20
+        cityExplainLabel.layer.maskedCorners = CACornerMask(arrayLiteral: .layerMaxXMaxYCorner)
     }
 }
