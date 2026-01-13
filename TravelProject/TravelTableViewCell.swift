@@ -30,4 +30,24 @@ class TravelTableViewCell: UITableViewCell {
         cityExplainLabel.layer.cornerRadius = 20
         cityExplainLabel.layer.maskedCorners = CACornerMask(arrayLiteral: .layerMaxXMaxYCorner)
     }
+    
+    // MARK: 검색 키워드에 해당하는 글자의 텍스트 컬러 변경
+    func setHighlightedText(text: String, keyword: String, targetLabel: UILabel) {
+        let attributedString = NSMutableAttributedString(string: text)
+        
+        guard !keyword.isEmpty else {
+            targetLabel.text = text
+            
+            return
+        }
+        
+        let nsText = text as NSString
+        let range = nsText.range(of: keyword, options: .caseInsensitive)
+        
+        if range.location != NSNotFound {
+            attributedString.addAttribute(.foregroundColor, value: UIColor.systemBlue, range: range)
+        }
+        
+        targetLabel.attributedText = attributedString
+    }
 }

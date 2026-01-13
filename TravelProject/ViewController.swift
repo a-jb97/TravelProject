@@ -12,12 +12,6 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
     @IBOutlet var sortSegmentedControl: UISegmentedControl!
     @IBOutlet var cityTableView: UITableView!
     
-    enum Filter {
-    case all
-    case domestic
-    case international
-    }
-    
     var cityInfo = CityInfo().city
     var filtered: Filter = .all
     
@@ -47,6 +41,8 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
         let row = cityInfo[indexPath.row]
         
         cell.configUI(row: row)
+        cell.setHighlightedText(text: cell.cityNameLabel.text!, keyword: searchCityTextField.text!, targetLabel: cell.cityNameLabel)
+        cell.setHighlightedText(text: cell.cityExplainLabel.text!, keyword: searchCityTextField.text!, targetLabel: cell.cityExplainLabel)
         
         return cell
     }

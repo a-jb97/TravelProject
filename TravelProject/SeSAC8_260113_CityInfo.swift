@@ -8,6 +8,12 @@ struct City {
     let domestic_travel: Bool
 }
 
+enum Filter {
+case all
+case domestic
+case international
+}
+
 struct CityInfo {
     let city: [City] = [
         // MARK: - 국내 도시 (Domestic - 12개)
