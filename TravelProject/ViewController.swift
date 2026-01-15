@@ -53,16 +53,15 @@ class ViewController: UIViewController, UITableViewDelegate, UITableViewDataSour
         case 1:
             cityInfo = CityInfo().domesticCities
             filtered = .domestic
-            cityTableView.reloadData()
         case 2:
             cityInfo = CityInfo().internationalCities
             filtered = .international
-            cityTableView.reloadData()
         default:
             cityInfo = CityInfo().city
             filtered = .all
-            cityTableView.reloadData()
         }
+        
+        cityTableView.reloadData()
     }
     
     // MARK: 검색
